@@ -37,4 +37,14 @@ public interface Compass {
      * @throws IllegalArgumentException when the name does not match {@link #RULE_NAME}
      */
     void rule(String name, PickRule rule);
+
+    /**
+     * Whether Atlas packs joins to a group because its nodes run low on
+     * memory. While it does, built-in rules pick the fullest server with
+     * room. Proxies know this; other servers always see {@code false}.
+     *
+     * @param group the group's name
+     * @return {@code true} while the group's joins are packed
+     */
+    boolean packing(String group);
 }
