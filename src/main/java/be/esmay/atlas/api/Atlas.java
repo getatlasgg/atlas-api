@@ -1,5 +1,6 @@
 package be.esmay.atlas.api;
 
+import be.esmay.atlas.api.addon.Services;
 import be.esmay.atlas.api.compass.Compass;
 import be.esmay.atlas.api.event.Events;
 import be.esmay.atlas.api.lock.Locks;
@@ -8,7 +9,10 @@ import be.esmay.atlas.api.scaling.Signals;
 import be.esmay.atlas.api.server.LocalServer;
 import be.esmay.atlas.api.server.ServerDirectory;
 import be.esmay.atlas.api.server.Setup;
+import be.esmay.atlas.api.settings.Setting;
+import be.esmay.atlas.api.settings.Settings;
 import be.esmay.atlas.api.transfer.Transfers;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -85,4 +89,26 @@ public interface Atlas {
      * @return the signals of this network
      */
     Signals signals();
+
+    /**
+     * Declares a plugin's settings, which the panel shows on the Plugins pages
+     * of the network, each group and each server that runs this plugin.
+     * Declaring the same plugin again replaces its settings.
+     *
+     * @param plugin the plugin's name as the panel shows it, 1 to 64
+     *     letters, digits, spaces, dots, dashes or underscores
+     * @param version the plugin's version, at most 64 characters
+     * @param settings up to 64 settings, each with its own key
+     * @return the values of those settings
+     * @throws IllegalArgumentException when the name or version breaks its
+     *     rule, there are more than 64 settings, or two share a key
+     */
+    Settings settings(String plugin, String version, List<Setting<?>> settings);
+
+    /**
+     * Services that addons and plugins share on this server.
+     *
+     * @return the services of this server
+     */
+    Services services();
 }
