@@ -65,6 +65,13 @@ public interface AddonContext {
     <T> T platform(Class<T> type);
 
     /**
+     * Messages to and from the addon's Lua half on the panel.
+     *
+     * @return the messages of this addon
+     */
+    Game game();
+
+    /**
      * A folder that belongs to this addon and survives restarts of the
      * server.
      *
