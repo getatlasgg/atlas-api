@@ -4,7 +4,9 @@ import be.esmay.atlas.api.server.AtlasServer;
 import java.util.Objects;
 
 /**
- * A server joined the view.
+ * A server joined the view. It fires once the server runs and its port
+ * answers, before its plugin reported, so the server may not take players
+ * yet.
  *
  * @param server the new server
  */

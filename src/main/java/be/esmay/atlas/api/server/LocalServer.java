@@ -5,7 +5,11 @@ import be.esmay.atlas.api.drain.Draining;
 import be.esmay.atlas.api.drain.PlayerHold;
 import be.esmay.atlas.api.drain.ProxyMoveListener;
 import be.esmay.atlas.api.event.Subscription;
+import be.esmay.atlas.api.scaling.ScaleRefused;
+import be.esmay.atlas.api.scaling.ScaledGroup;
+import be.esmay.atlas.api.scaling.ScalingHold;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * This server, as Atlas knows it.
@@ -76,6 +80,33 @@ public interface LocalServer {
      * @return the hold, which lets the players go when released
      */
     PlayerHold holdProxyMoves();
+
+    /**
+     * Keeps this server open while it holds something players still need,
+     * such as an open replay. Each hold's reason shows on the server in the
+     * panel.
+     *
+     * @param reason what the panel shows, up to {@link ScaledGroup#LONGEST_REASON} characters
+     * @return the hold, which lets Atlas close this server again when released
+     * @throws IllegalArgumentException when the reason is blank, too long or more than one line
+     */
+    ScalingHold keepOpen(String reason);
+
+    /**
+     * Asks Atlas to close this server, such as once its replay finished. The
+     * group's scaling must be set to Your code. This server takes no new
+     * players from then on and stops once its players left and nothing keeps
+     * it open. At the group's fewest servers Atlas starts a replacement.
+     *
+     * @param reason what the activity feed shows beside the ask, up to
+     *     {@link ScaledGroup#LONGEST_REASON} characters
+     * @return the group's server count once the panel took the ask; fails
+     *     with {@link ScaleRefused} when this server cannot be closed by code
+     *     and with {@link be.esmay.atlas.api.lock.PanelUnreachable} while the
+     *     panel cannot be reached
+     * @throws IllegalArgumentException when the reason is too long
+     */
+    CompletableFuture<Integer> close(String reason);
 
     /**
      * Where this server is in its game loop, read from its metadata.

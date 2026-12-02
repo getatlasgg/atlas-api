@@ -36,6 +36,18 @@ public interface ServerMetadata {
     String DRAINING = "atlas.draining";
 
     /**
+     * The key that lists why this server's code keeps it open, one reason per
+     * line, newest first. {@link LocalServer#keepOpen(String)} writes it.
+     */
+    String KEPT_OPEN = "atlas.kept_open";
+
+    /**
+     * The key Atlas sets to {@code true} on a server whose plugin takes
+     * transferred players.
+     */
+    String TAKES_PLAYERS = "atlas.takes_players";
+
+    /**
      * Sets a value.
      *
      * @param key one to 64 lowercase letters, digits, dots, dashes or underscores, starting with a letter or digit

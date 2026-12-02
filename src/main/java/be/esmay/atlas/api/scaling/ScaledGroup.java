@@ -1,5 +1,6 @@
 package be.esmay.atlas.api.scaling;
 
+import be.esmay.atlas.api.server.AtlasServer;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -41,4 +42,20 @@ public interface ScaledGroup {
      *     range
      */
     CompletableFuture<Integer> scaleTo(int servers, String reason);
+
+    /**
+     * Asks Atlas for one more server in this group, such as a replay server
+     * for a player. Two asks at once get two servers.
+     *
+     * @param reason what the activity feed shows beside the ask, up to
+     *     {@link #LONGEST_REASON} characters
+     * @return the new server once a transfer to it will land; fails with
+     *     {@link ScaleRefused} when the group cannot start it, with reason
+     *     {@link ScaleRefused.Reason#START_FAILED} when it does not take
+     *     players within five minutes, and with
+     *     {@link be.esmay.atlas.api.lock.PanelUnreachable} while the panel
+     *     cannot be reached
+     * @throws IllegalArgumentException when the reason is too long
+     */
+    CompletableFuture<AtlasServer> startOne(String reason);
 }

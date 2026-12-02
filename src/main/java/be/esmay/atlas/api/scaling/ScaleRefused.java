@@ -54,6 +54,41 @@ public final class ScaleRefused extends RuntimeException {
         /**
          * The group does not take asks from plugins.
          */
-        PLUGINS_OFF
+        PLUGINS_OFF,
+
+        /**
+         * A person started the server, so code does not close it.
+         */
+        STARTED_BY_PERSON,
+
+        /**
+         * The server is a dev server, which only its developer stops.
+         */
+        DEV_SERVER,
+
+        /**
+         * The group already runs its most servers.
+         */
+        MAXIMUM,
+
+        /**
+         * The plan runs no more servers.
+         */
+        PLAN_LIMIT,
+
+        /**
+         * No node has room for another server.
+         */
+        NO_ROOM,
+
+        /**
+         * The Minecraft EULA is not accepted in the panel.
+         */
+        EULA,
+
+        /**
+         * The new server did not take players within five minutes.
+         */
+        START_FAILED
     }
 }

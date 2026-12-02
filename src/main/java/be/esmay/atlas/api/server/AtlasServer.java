@@ -67,6 +67,17 @@ public record AtlasServer(String id, String name, String group, InetSocketAddres
         return GamePhase.of(this.metadata.get(ServerMetadata.PHASE));
     }
 
+    /**
+     * Whether the server is moving its players away before it stops, read
+     * from its metadata. Proxies never pick a draining server for a joining
+     * player.
+     *
+     * @return true while the server drains
+     */
+    public boolean draining() {
+        return Boolean.parseBoolean(this.metadata.get(ServerMetadata.DRAINING));
+    }
+
     private static boolean lowercase(int character) {
         return character == '-' || character >= '0' && character <= '9' || character >= 'a' && character <= 'z';
     }

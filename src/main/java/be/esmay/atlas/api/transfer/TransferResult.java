@@ -75,6 +75,8 @@ public sealed interface TransferResult permits TransferResult.Moved, TransferRes
         /** This server did not save the player in time. */
         TIMED_OUT,
         /** This server runs in local mode, outside any network. */
-        LOCAL_MODE
+        LOCAL_MODE,
+        /** The target server is closing and takes no new players. */
+        TARGET_CLOSING
     }
 }
