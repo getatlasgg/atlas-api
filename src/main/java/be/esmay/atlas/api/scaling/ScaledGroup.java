@@ -35,7 +35,9 @@ public interface ScaledGroup {
      * @param reason what the activity feed shows beside the ask, up to
      *     {@link #LONGEST_REASON} characters
      * @return the count Atlas keeps once the panel took the ask; fails with
-     *     {@link ScaleRefused} when the group cannot follow it and with
+     *     {@link ScaleRefused} when the group cannot follow it or, with reason
+     *     {@link ScaleRefused.Reason#NOT_PASSED}, when the node does not pass
+     *     the ask on, and with
      *     {@link be.esmay.atlas.api.lock.PanelUnreachable} while the panel
      *     cannot be reached
      * @throws IllegalArgumentException when servers or the reason is out of
@@ -52,7 +54,9 @@ public interface ScaledGroup {
      * @return the new server once a transfer to it will land; fails with
      *     {@link ScaleRefused} when the group cannot start it, with reason
      *     {@link ScaleRefused.Reason#START_FAILED} when it does not take
-     *     players within five minutes, and with
+     *     players within five minutes, with reason
+     *     {@link ScaleRefused.Reason#NOT_PASSED} when the node does not pass
+     *     the ask on, and with
      *     {@link be.esmay.atlas.api.lock.PanelUnreachable} while the panel
      *     cannot be reached
      * @throws IllegalArgumentException when the reason is too long

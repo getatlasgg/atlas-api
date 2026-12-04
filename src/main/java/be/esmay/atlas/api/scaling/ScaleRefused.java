@@ -89,6 +89,11 @@ public final class ScaleRefused extends RuntimeException {
         /**
          * The new server did not take players within five minutes.
          */
-        START_FAILED
+        START_FAILED,
+
+        /**
+         * The node's worker did not pass the ask on to the panel.
+         */
+        NOT_PASSED
     }
 }

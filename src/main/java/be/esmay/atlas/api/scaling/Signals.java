@@ -15,6 +15,9 @@ public interface Signals {
      *     starting with a letter
      * @param value zero or more
      * @return completes once the panel stored the value; fails with
+     *     {@link ScaleRefused} with reason
+     *     {@link ScaleRefused.Reason#NOT_PASSED} when the node does not pass
+     *     the value on, and with
      *     {@link be.esmay.atlas.api.lock.PanelUnreachable} while the panel
      *     cannot be reached
      * @throws IllegalArgumentException when the name or the value is out of
