@@ -8,7 +8,8 @@ import java.util.Optional;
  *
  * @param defaultValue the value when nothing sets one
  * @param maxLength the most characters, 1 to 4096
- * @param required whether an empty value is refused
+ * @param required whether an empty value is refused, while the default
+ *     may stay empty for people to fill in
  * @param match the expression a non-empty value matches, if any
  */
 public record TextKind(String defaultValue, int maxLength, boolean required, Optional<Setting.Match> match) implements Kind<String> {
@@ -29,7 +30,7 @@ public record TextKind(String defaultValue, int maxLength, boolean required, Opt
             throw new IllegalArgumentException("a text holds 1 to 4096 characters at most");
         }
 
-        if (!TextKind.follows(defaultValue, maxLength, required, match)) {
+        if (!TextKind.follows(defaultValue, maxLength, false, match)) {
             throw new IllegalArgumentException("the default breaks the text's rules");
         }
     }

@@ -11,6 +11,8 @@ import be.esmay.atlas.api.server.ServerDirectory;
 import be.esmay.atlas.api.server.Setup;
 import be.esmay.atlas.api.settings.Setting;
 import be.esmay.atlas.api.settings.Settings;
+import be.esmay.atlas.api.settings.page.Page;
+import be.esmay.atlas.api.settings.page.PageSettings;
 import be.esmay.atlas.api.transfer.Transfers;
 import java.util.List;
 import java.util.Optional;
@@ -104,6 +106,26 @@ public interface Atlas {
      *     rule, there are more than 64 settings, or two share a key
      */
     Settings settings(String plugin, String version, List<Setting<?>> settings);
+
+    /**
+     * Declares one page of a plugin's settings from a {@link Page} class, and
+     * fills its {@link be.esmay.atlas.api.settings.page.Setting} fields with
+     * the values the panel holds for this server. Each call adds a page to the
+     * plugin; calling again with the same page replaces it.
+     *
+     * @param plugin the plugin's name as the panel shows it, 1 to 64
+     *     letters, digits, spaces, dots, dashes or underscores
+     * @param version the plugin's version, at most 64 characters
+     * @param page an instance of a class marked {@link Page}; its
+     *     {@link be.esmay.atlas.api.settings.page.Setting} maps and lists of
+     *     entries are mutable and stay the same objects, while other fields
+     *     get new values
+     * @return the page, which tells when values change
+     * @throws IllegalArgumentException when the name or version breaks its
+     *     rule, the class has no {@link Page} mark, a field has a type Atlas
+     *     cannot show, or the plugin passes 256 settings
+     */
+    PageSettings settings(String plugin, String version, Object page);
 
     /**
      * Services that addons and plugins share on this server.
