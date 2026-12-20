@@ -4,6 +4,7 @@ import be.esmay.atlas.api.addon.Services;
 import be.esmay.atlas.api.compass.Compass;
 import be.esmay.atlas.api.event.Events;
 import be.esmay.atlas.api.lock.Locks;
+import be.esmay.atlas.api.maintenance.Maintenance;
 import be.esmay.atlas.api.scaling.ScaledGroup;
 import be.esmay.atlas.api.scaling.Signals;
 import be.esmay.atlas.api.server.LocalServer;
@@ -126,6 +127,13 @@ public interface Atlas {
      *     cannot show, or the plugin passes 256 settings
      */
     PageSettings settings(String plugin, String version, Object page);
+
+    /**
+     * The maintenance switches of the network, its groups and its servers.
+     *
+     * @return the switches as this server holds them
+     */
+    Maintenance maintenance();
 
     /**
      * Services that addons and plugins share on this server.
