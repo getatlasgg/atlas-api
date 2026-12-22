@@ -124,7 +124,8 @@ public interface Atlas {
      * @return the page, which tells when values change
      * @throws IllegalArgumentException when the name or version breaks its
      *     rule, the class has no {@link Page} mark, a field has a type Atlas
-     *     cannot show, or the plugin passes 256 settings
+     *     cannot show, or the settings of every plugin no longer fit in one
+     *     settings frame
      */
     PageSettings settings(String plugin, String version, Object page);
 
