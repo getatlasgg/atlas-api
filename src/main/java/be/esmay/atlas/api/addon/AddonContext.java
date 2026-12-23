@@ -3,6 +3,7 @@ package be.esmay.atlas.api.addon;
 import be.esmay.atlas.api.Atlas;
 import be.esmay.atlas.api.settings.Setting;
 import be.esmay.atlas.api.settings.Settings;
+import java.net.URI;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -78,4 +79,38 @@ public interface AddonContext {
      * @return the folder, created on first use
      */
     Path folder();
+
+    /**
+     * The addon's own messages from {@code messages/}.
+     *
+     * @return the messages
+     */
+    Messages messages();
+
+    /**
+     * Where the files the addon's Lua half publishes with {@code atlas.files} answer, ending in a slash, such as
+     * {@code https://panel.example.com/a/shop/files/}. They keep answering while the panel is away.
+     *
+     * @return the address of the addon's files
+     */
+    URI files();
+
+    /**
+     * A network database the addon declares in {@code addon.toml}.
+     *
+     * @param name the name under {@code [[databases]]}, such as {@code bans}
+     * @return how to reach it
+     * @throws IllegalArgumentException when the addon declares no database of that name, or this server was started
+     *     without it
+     */
+    NetworkDatabase database(String name);
+
+    /**
+     * The number a port the addon declares under {@code [[ports]]} listens on inside this server.
+     *
+     * @param name the name of the port, such as {@code votifier}
+     * @return the port number to bind
+     * @throws IllegalArgumentException when this server has no port of that name
+     */
+    int port(String name);
 }
