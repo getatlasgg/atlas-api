@@ -1,6 +1,7 @@
 package be.esmay.atlas.api.addon;
 
 import be.esmay.atlas.api.Atlas;
+import be.esmay.atlas.api.addon.menu.Menus;
 import be.esmay.atlas.api.settings.Setting;
 import be.esmay.atlas.api.settings.Settings;
 import java.net.URI;
@@ -113,4 +114,11 @@ public interface AddonContext {
      * @throws IllegalArgumentException when this server has no port of that name
      */
     int port(String name);
+
+    /**
+     * Menus players open in game, drawn by the Atlas plugin on the player's server.
+     *
+     * @return the menus of this server, the same for every addon
+     */
+    Menus menus();
 }

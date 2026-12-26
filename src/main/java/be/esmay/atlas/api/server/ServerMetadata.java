@@ -29,6 +29,12 @@ public interface ServerMetadata {
     String DEV = "atlas.dev";
 
     /**
+     * The key Atlas sets to the id of the template draft a dev server runs.
+     * Absent on other servers and on nodes older than Atlas 0.2.17.
+     */
+    String DRAFT = "atlas.draft";
+
+    /**
      * The key Atlas sets to {@code true} on a server that is moving its
      * players to a replacement before it stops. Proxies list it but never
      * pick it for a joining player.
