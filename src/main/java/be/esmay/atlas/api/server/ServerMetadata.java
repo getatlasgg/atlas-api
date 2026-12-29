@@ -42,6 +42,12 @@ public interface ServerMetadata {
     String DRAINING = "atlas.draining";
 
     /**
+     * The key Atlas sets to {@code true} on a server that restarts once its
+     * current run ends. Absent on panels older than Atlas 0.2.18.
+     */
+    String RESTARTING = "atlas.restarting";
+
+    /**
      * The key that lists why this server's code keeps it open, one reason per
      * line, newest first. {@link LocalServer#keepOpen(String)} writes it.
      */
